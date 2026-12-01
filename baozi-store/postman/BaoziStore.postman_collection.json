@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "_postman_id": "50b7dd5d-b6a4-4a99-9a3d-2a2cfce2b9d1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"}
+  ],
+  "item": [
+    {
+      "name": "Cliente - Criar",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nome\": \"Larissa Poliane de Lima Silva 5589414\",\n  \"clienteDesde\": \"2026-12-01\"\n}"},
+        "url": "{{baseUrl}}/clientes"
+      }
+    },
+    {
+      "name": "Clientes - Listar",
+      "request": {"method": "GET", "url": "{{baseUrl}}/clientes"}
+    },
+    {
+      "name": "Cliente - Consultar por ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/clientes/1"}
+    },
+    {
+      "name": "Cliente - Atualizar",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nome\": \"Larissa Poliane de Lima Silva 5589414\",\n  \"clienteDesde\": \"2026-12-01\"\n}"},
+        "url": "{{baseUrl}}/clientes/1"
+      }
+    },
+    {
+      "name": "Cliente - Excluir",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/clientes/1"}
+    },
+    {
+      "name": "Produto - Criar",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"nome\": \"Pãozinho de Carne\",\n  \"preco\": 12.50,\n  \"estoque\": true\n}"},
+        "url": "{{baseUrl}}/produtos"
+      }
+    },
+    {
+      "name": "Produtos - Listar",
+      "request": {"method": "GET", "url": "{{baseUrl}}/produtos"}
+    },
+    {
+      "name": "Produto - Consultar por ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/produtos/1"}
+    },
+    {
+      "name": "Produto - Excluir",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/produtos/1"}
+    },
+    {
+      "name": "Pedido - Criar",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"clienteId\": 1,\n  \"produtoId\": 1,\n  \"quantidade\": 13\n}"},
+        "url": "{{baseUrl}}/pedidos"
+      }
+    },
+    {
+      "name": "Pedidos - Listar",
+      "request": {"method": "GET", "url": "{{baseUrl}}/pedidos"}
+    },
+    {
+      "name": "Pedido - Consultar por ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/pedidos/1"}
+    },
+    {
+      "name": "Pedido - Excluir",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/pedidos/1"}
+    }
+  ]
+}

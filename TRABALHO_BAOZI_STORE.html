@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trabalho Baozi Store</title>
+<style>
+body{font-family:Arial;margin:40px;color:#222;line-height:1.45}
+h1{color:#c62828;border-bottom:3px solid #e6a700;padding-bottom:8px}
+h2{color:#b91c1c;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #777;padding:7px}
+th{background:#eee}
+.center{text-align:center}
+.box{background:#f5f5f5;border-left:5px solid #c62828;padding:12px}
+code{background:#eee;padding:2px 4px}
+.page{page-break-after:always}
+</style>
+</head>
+<body>
+<h1>TRABALHO DE DESENVOLVIMENTO WEB BACK-END</h1>
+<p><strong>API REST - Baozi Store</strong></p>
+<p>Disciplina: Desenvolvimento Web Back-End<br>Aluno: Larissa Poliane de Lima Silva - RU 5589414</p>
+
+<div class="page">
+<h2>1. Estudo de Caso</h2>
+<p>A Baozi Store é uma pequena loja que vende pão chinês. Para melhorar a organização do negócio, foi criado um sistema simples para controlar clientes, produtos e pedidos. Um cliente chamado <strong>Larissa Poliane de Lima Silva 5589414</strong> realizou seu cadastro no sistema. O produto vendido pela loja chama-se <strong>Pãozinho de Carne</strong> e é vendido por unidade. Em determinado momento, o cliente realizou um pedido de <strong>13 unidades</strong> do produto. O sistema registra o cliente, o produto comprado e a quantidade solicitada, facilitando o controle da loja.</p>
+<h2>DER simplificado</h2>
+<p><strong>CLIENTE (1) — (N) PEDIDO (N) — (1) PRODUTO</strong></p>
+<table><tr><th>Cliente</th><th>Produto</th><th>Pedido</th></tr><tr><td>id: Long<br>nome: String<br>clienteDesde: LocalDate</td><td>id: Long<br>nome: String<br>preco: BigDecimal<br>estoque: Boolean</td><td>id: Long<br>clienteId: Long<br>produtoId: Long<br>quantidade: Integer</td></tr></table>
+</div>
+
+<div class="page">
+<h2>2. Diagrama de Caso de Uso UML</h2>
+<p>Ator principal: <strong>Usuário da API</strong>. O usuário utiliza os casos de uso de criar, consultar, listar, atualizar e excluir Cliente e Produto, além de criar, consultar, listar e excluir Pedido.</p>
+<p class="center"><img src="baozi-store/src/main/resources/static/diagrama-caso-de-uso.svg" width="760"></p>
+</div>
+
+<div class="page">
+<h2>3. Especificação da API</h2>
+<h3>Arquitetura</h3>
+<p>O projeto usa os pacotes <code>model</code>, <code>repository</code>, <code>controller</code>, além de <code>dto</code>, <code>exception</code> e <code>config</code>, seguindo o padrão MVC do Spring.</p>
+<h3>Entidades e campos</h3>
+<table><tr><th>Entidade</th><th>Campos</th></tr><tr><td>Cliente</td><td>id, nome, clienteDesde</td></tr><tr><td>Produto</td><td>id, nome, preco, estoque</td></tr><tr><td>Pedido</td><td>id, clienteId, produtoId, quantidade</td></tr></table>
+<h3>Endpoints</h3>
+<table><tr><th>Recurso</th><th>Método</th><th>Endpoint</th><th>Função</th></tr>
+<tr><td>Cliente</td><td>POST</td><td>/clientes</td><td>Criar</td></tr><tr><td>Cliente</td><td>GET</td><td>/clientes</td><td>Listar</td></tr><tr><td>Cliente</td><td>GET</td><td>/clientes/{id}</td><td>Consultar</td></tr><tr><td>Cliente</td><td>PUT</td><td>/clientes/{id}</td><td>Atualizar</td></tr><tr><td>Cliente</td><td>DELETE</td><td>/clientes/{id}</td><td>Excluir</td></tr>
+<tr><td>Produto</td><td>POST</td><td>/produtos</td><td>Criar</td></tr><tr><td>Produto</td><td>GET</td><td>/produtos</td><td>Listar</td></tr><tr><td>Produto</td><td>GET</td><td>/produtos/{id}</td><td>Consultar</td></tr><tr><td>Produto</td><td>PUT</td><td>/produtos/{id}</td><td>Atualizar</td></tr><tr><td>Produto</td><td>DELETE</td><td>/produtos/{id}</td><td>Excluir</td></tr>
+<tr><td>Pedido</td><td>POST</td><td>/pedidos</td><td>Criar</td></tr><tr><td>Pedido</td><td>GET</td><td>/pedidos</td><td>Listar</td></tr><tr><td>Pedido</td><td>GET</td><td>/pedidos/{id}</td><td>Consultar</td></tr><tr><td>Pedido</td><td>DELETE</td><td>/pedidos/{id}</td><td>Excluir</td></tr></table>
+</div>
+
+<div class="page">
+<h2>4. JSON para testes no Postman</h2>
+<h3>POST Cliente</h3><div class="box"><code>{"nome":"Larissa Poliane de Lima Silva 5589414","clienteDesde":"2026-12-01"}</code></div>
+<h3>POST Produto</h3><div class="box"><code>{"nome":"Pãozinho de Carne","preco":12.50,"estoque":true}</code></div>
+<h3>POST Pedido</h3><div class="box"><code>{"clienteId":1,"produtoId":1,"quantidade":13}</code></div>
+<p>Importe a coleção <code>baozi-store/postman/BaoziStore.postman_collection.json</code> no Postman e execute cada requisição. Substitua os IDs conforme os registros criados.</p>
+<h3>Respostas esperadas</h3>
+<p>Cliente: código <strong>201 Created</strong>, com id e os dados enviados.<br>Produto: código <strong>201 Created</strong>, com id, nome, preço e estoque.<br>Pedido: código <strong>201 Created</strong>, com clienteId=1, produtoId=1 e quantidade=13.</p>
+</div>
+
+<div class="page">
+<h2>5. Repositório e Execução</h2>
+<p><strong>Repositório:</strong> https://github.com/larapoliane/API</p>
+<p><strong>Comando:</strong> <code>cd baozi-store &amp;&amp; mvn spring-boot:run</code></p>
+<p><strong>Banco:</strong> H2 em memória, disponível em <code>http://localhost:8080/h2-console</code>.</p>
+<div class="box"><strong>Tecnologias obrigatórias atendidas:</strong> Java, Spring Boot, Spring Data JPA, banco relacional em memória H2, JSON, arquitetura MVC.</div>
+</div>
+</body>
+</html>
